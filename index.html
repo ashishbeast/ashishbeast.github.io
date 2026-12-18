@@ -1,51 +1,358 @@
----
-layout: default
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashish Bisht — Silicon Radiation Sensors</title>
+<meta name="description" content="Ashish Bisht, PhD. Researcher in custom silicon radiation sensors at Fondazione Bruno Kessler, Trento. LGADs, 3D detectors, TCAD, and detectors for space.">
+<meta property="og:title" content="Ashish Bisht — Silicon Radiation Sensors">
+<meta property="og:description" content="I design silicon sensors that see particles and X-rays: from soft X-rays on a bench in Trento to cosmic rays in orbit.">
+<meta property="og:image" content="https://ashishbeast.github.io/images/portrait-dither.png">
+<meta name="theme-color" content="#ECE9E1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+<body>
 
-<main class="main-content fadeInDown delay_075s">
+<a class="skip" href="#work">Skip to work</a>
 
-  {% for post in paginator.posts %}
-  <article class="post">
-    <header class="post-header">
-      <time class="post-date" datetime="{{ post.date | date: "%Y-%m-%d" }}">{{post.date | date: "%B %-d, %Y" }}</time>
-      <h2 class="post-title"><a href="{{ site.baseurl }}{{ post.url }}" rel="bookmark">{{post.title}}</a></h2>
-      <div class="post-meta">
-        By <span class="post-author">{{ site.data.author.name }}</span>{% if post.tags.size > 0 %}<span
-          class="post-tags"> in
-          {% for tag in post.tags %}<a href="{{ site.baseurl }}/tags/#{{ tag | cgi_escape }}" rel="tag">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</span>{% endif %}
-      </div><!-- .post-meta -->
-      {% if post.feature_image and post.feature_image != "" %}
-      <figure class="post-thumbnail image-card width-wide">
-        <a href="{{site.baseurl}}{{post.url}}"><img src="{{ post.feature_image | relative_url }}"
-            alt="{{ post.title }}"></a>
-      </figure><!-- .post-thumbnail -->
-      {% endif %}
-    </header><!-- .post-header -->
-    <div class="post-content">
-      {% if post.content contains '<!--more-->' %}
-      {{ post.content | split:'<!--more-->' | first }}
-      <p class="read-more"><a href="{{ site.baseurl }}{{ post.url }}" class="read-more-link">Continue reading &rarr;</a>
-      </p>
-      {% else %}
-      {{ post.content }}
-      {% endif %}
-    </div><!-- .post-content -->
-  </article><!-- .post -->
-  {% endfor %}
+<!-- ───────── TOP STRIP ───────── -->
+<header class="strip" id="strip">
+  <a class="strip-mark" href="#top">A.B.</a>
+  <span class="strip-meta hide-sm">Sensors &amp; Devices / FBK / Trento 46.07°N 11.12°E</span>
+  <span class="strip-meta">Trento <time id="clock">--:--</time></span>
+  <nav class="strip-nav" aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#tools">Tools</a>
+    <a href="#record">Record</a>
+    <a href="#weekend">Weekend</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-  {% if paginator.total_pages > 1 %}
-  <nav class="pagination">
-    <h2 class="screen-reader-text">Posts navigation</h2>
-    <div class="nav-links">
-      {% if paginator.previous_page %}
-      <a href="{{ paginator.previous_page_path | relative_url }}" class="newer-posts">&larr; Newer Posts</a>
-      {% endif %}
-      <span class="page-number">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
-      {% if paginator.next_page %}
-      <a href="{{ paginator.next_page_path | relative_url }}" class="older-posts">Older Posts &rarr;</a>
-      {% endif %}
+<main id="top">
+
+<!-- ───────── HERO ───────── -->
+<section class="hero">
+  <canvas class="hitmap" id="hitmap" aria-hidden="true"></canvas>
+
+  <p class="hero-tag mono">Researcher (R3) — Custom Radiation Sensors<br>Fondazione Bruno Kessler, Italy</p>
+
+  <h1 class="hero-name" aria-label="Ashish Bisht">
+    <span class="hn-1">Ashish</span>
+    <span class="hn-2">Bisht<sup class="hn-phd">PhD</sup></span>
+  </h1>
+
+  <figure class="hero-portrait">
+    <div class="frame"><img src="images/portrait-dither.png" alt="Ashish Bisht, arms crossed, smiling, with Alpine peaks behind" width="1000" height="1267"></div>
+  </figure>
+
+
+  <div class="hero-lede">
+    <p>I design silicon sensors that <span class="scribble">see<svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6,24 C20,6 70,2 108,12 C122,17 104,36 60,36 C24,36 2,30 12,16 C18,9 40,5 58,6"/></svg></span> the invisible: charged particles, cosmic rays, and X-rays soft enough to stop in a few microns of silicon.</p>
+    <p class="mono small">Low Gain Avalanche Diodes · 3D detectors · TCAD · mask layout · timing at the picosecond scale</p>
+  </div>
+
+  <p class="hero-hint mono" aria-hidden="true"><span class="h-ptr">↖ Move the cursor, click to hit hard: you&rsquo;re a particle now.</span><span class="h-touch">Tap the grid: you&rsquo;re a particle now.</span> The hit map is live.</p>
+</section>
+
+<!-- ───────── STATEMENT ───────── -->
+<section class="statement">
+  <p class="statement-num mono">§</p>
+  <p class="statement-text">
+    Every sensor starts as a <em>simulation</em>, becomes a <em>mask</em>, comes back from the cleanroom as a <em>wafer</em>, and earns its place on a <em>bench</em>, under a laser, in a beam. I work on all four steps, mostly for experiments that will end up <span class="hl">in orbit</span> or <span class="hl">inside an accelerator</span>.
+  </p>
+  <aside class="margin-note">
+    <span>PhD from University of Trento ’23,<br>FBK Researchersince Feb ’23.</span>
+  </aside>
+</section>
+
+<!-- ───────── ENERGY RULER ───────── -->
+<section class="ruler-sec" aria-labelledby="ruler-h">
+  <header class="sec-head">
+    <span class="sec-idx mono">Fig. 1</span>
+    <h2 id="ruler-h">250&nbsp;eV <span class="arrow">→</span> 13&nbsp;TeV</h2>
+    <p class="sec-sub">The energy ranges my projects work in span almost eleven orders of magnitude. Log scale, electron-volts.</p>
+  </header>
+
+  <div class="ruler-wrap">
+    <div class="ruler" role="img" aria-label="Log-scale energy ruler from 100 eV to 100 TeV showing four project ranges">
+      <div class="ruler-axis">
+        <span style="--p:0%">100 eV</span>
+        <span style="--p:8.333%">1 keV</span>
+        <span style="--p:16.667%" class="minor">10 keV</span>
+        <span style="--p:25%" class="minor">100 keV</span>
+        <span style="--p:33.333%">1 MeV</span>
+        <span style="--p:41.667%" class="minor">10 MeV</span>
+        <span style="--p:50%" class="minor">100 MeV</span>
+        <span style="--p:58.333%">1 GeV</span>
+        <span style="--p:66.667%" class="minor">10 GeV</span>
+        <span style="--p:75%" class="minor">100 GeV</span>
+        <span style="--p:83.333%">1 TeV</span>
+        <span style="--p:91.667%" class="minor">10 TeV</span>
+        <span style="--p:100%">100 TeV</span>
+      </div>
+      <div class="band" style="--a:3.3%;--b:10.86%;--row:1"><span class="lbl"><b><span class="nc">i</span>LGADs</b> soft X-rays, 0.25–2 keV</span></div>
+      <div class="band dot" style="--a:8.333%;--b:8.333%;--row:2"><span class="lbl"><b>TI-LGAD × XPOL-III</b> ~1 keV X-rays</span></div>
+      <div class="band in" style="--a:28.98%;--b:62.3%;--row:3"><span class="lbl"><b>ASTROGAM</b> γ-rays, 300 keV – few GeV</span></div>
+      <div class="band dot flip" style="--a:92.6%;--b:92.6%;--row:4"><span class="lbl"><b>MSc</b> pp collisions √s = 13 TeV</span></div>
     </div>
-  </nav><!-- .pagination -->
-  {% endif %}
+  </div>
+</section>
 
-</main><!-- .site-main -->
+<!-- ───────── WORK INDEX ───────── -->
+<section class="work" id="work" aria-labelledby="work-h">
+  <header class="sec-head">
+    <span class="sec-idx mono">01</span>
+    <h2 id="work-h">Work index</h2>
+    <p class="sec-sub">Sensors I&rsquo;ve designed, simulated or measured, newest first. At FBK most of these start as lithographic mask designs I draw.</p>
+  </header>
+
+  <div class="index" role="table" aria-label="Project index">
+    <div class="ix-row ix-head mono" role="row">
+      <span role="columnheader">№</span>
+      <span role="columnheader">Sensor</span>
+      <span role="columnheader">For</span>
+      <span role="columnheader">What it does</span>
+    </div>
+
+    <p class="ix-phase mono">Fondazione Bruno Kessler · 2023 —</p>
+
+    <div class="ix-row" role="row">
+      <span class="ix-n mono" role="cell">01</span>
+      <h3 role="cell">Trench-Isolated LGADs</h3>
+      <span class="ix-for mono" role="cell">SpaceItUp · XPOL-III ASIC</span>
+      <p role="cell">Integrating TI-LGADs with the XPOL-III readout to push detection efficiency for low-energy (~1&nbsp;keV) X-rays.</p>
+    </div>
+    <div class="ix-row" role="row">
+      <span class="ix-n mono" role="cell">02</span>
+      <h3 role="cell">Double-sided 3D detectors</h3>
+      <span class="ix-for mono" role="cell">LHCb VELO upgrade · PICOPIX</span>
+      <p role="cell">3D sensors built for the upcoming PICOPIX readout ASIC, for the next upgrade of LHCb&rsquo;s vertex locator at CERN.</p>
+    </div>
+    <div class="ix-row" role="row">
+      <span class="ix-n mono" role="cell">03</span>
+      <h3 role="cell">Inverse LGADs</h3>
+      <span class="ix-for mono" role="cell">Paul Scherrer Institute · CH</span>
+      <p role="cell">TCAD work to pick the impact-ionization model that predicts gain-layer behaviour. Beam-tested with an Eiger chip at the MAX IV synchrotron, Lund.</p>
+    </div>
+    <div class="ix-row" role="row">
+      <span class="ix-n mono" role="cell">04</span>
+      <h3 role="cell">Avalanche Diode Array — 5D</h3>
+      <span class="ix-for mono" role="cell">INFN-V</span>
+      <p role="cell">One detector that measures position (x,&nbsp;y,&nbsp;z), time <em>and</em> energy of incoming particles, all the way up to iron.</p>
+    </div>
+    <div class="ix-row" role="row">
+      <span class="ix-n mono" role="cell">05</span>
+      <h3 role="cell">Strip sensors</h3>
+      <span class="ix-for mono" role="cell">TIGERISS · NASA</span>
+      <p role="cell">Measuring heavy nuclei up to lead in space, to study the nucleosynthesis that made them.</p>
+    </div>
+    <div class="ix-row" role="row">
+      <span class="ix-n mono" role="cell">06</span>
+      <h3 role="cell">ASIX edgeless pixels</h3>
+      <span class="ix-for mono" role="cell">XPOL-III · ASIX ASIC</span>
+      <p role="cell">Edgeless pixel sensors for two readout chips, with TCAD studies of edgeless pixel and silicon-drift geometries.</p>
+    </div>
+    <div class="ix-row" role="row">
+      <span class="ix-n mono" role="cell">07</span>
+      <h3 role="cell">Hexagonal pixel sensors</h3>
+      <span class="ix-for mono" role="cell">XPOL-III</span>
+      <p role="cell">Hexagonal pixels for astronomical X-ray polarimetry.</p>
+    </div>
+    <div class="ix-row" role="row">
+      <span class="ix-n mono" role="cell">08</span>
+      <h3 role="cell">Double-sided microstrips</h3>
+      <span class="ix-for mono" role="cell">ASTROGAM</span>
+      <p role="cell">Gamma-ray detection from astrophysical sources, from 300&nbsp;keV up to a few GeV.</p>
+    </div>
+    <div class="ix-row" role="row">
+      <span class="ix-n mono" role="cell">09</span>
+      <h3 role="cell">Partially Activated Boron LGADs</h3>
+      <span class="ix-for mono" role="cell">Radiation hardness</span>
+      <p role="cell">Studying and improving how well the gain layer survives radiation damage.</p>
+    </div>
+    <div class="ix-row" role="row">
+      <span class="ix-n mono" role="cell">10</span>
+      <h3 role="cell"><span class="nc">i</span>LGADs for industry</h3>
+      <span class="ix-for mono" role="cell">External companies</span>
+      <p role="cell">Inverse LGADs tuned for soft X-rays between 0.25 and 2&nbsp;keV.</p>
+    </div>
+
+    <p class="ix-phase mono">University of Trento · PhD · 2019–2023</p>
+
+    <div class="ix-row" role="row">
+      <span class="ix-n mono" role="cell">11</span>
+      <h3 role="cell">Large-area LGADs for space</h3>
+      <span class="ix-for mono" role="cell">PhD thesis · Magna Cum Laude</span>
+      <p role="cell">Developing Low Gain Avalanche Detectors big enough for astroparticle experiments in orbit. 2nd place, 2023 IEEE Gatti &amp; Manfredi Best PhD Thesis Award.</p>
+    </div>
+    <div class="ix-row" role="row">
+      <span class="ix-n mono" role="cell">12</span>
+      <h3 role="cell">SLAPP</h3>
+      <span class="ix-for mono" role="cell">Full layout · pads &amp; strips</span>
+      <p role="cell">Pad and strip sensors for 4D tracking (space + time) of charged particles in space.</p>
+    </div>
+    <div class="ix-row" role="row">
+      <span class="ix-n mono" role="cell">13</span>
+      <h3 role="cell">AC-LGAD strips</h3>
+      <span class="ix-for mono" role="cell">Resistive Silicon Detectors</span>
+      <p role="cell">Strip layouts for 4D tracking in particle-physics experiments.</p>
+    </div>
+
+    <p class="ix-phase mono">IIT Indore · MSc · 2017–2019</p>
+
+    <div class="ix-row" role="row">
+      <span class="ix-n mono" role="cell">14</span>
+      <h3 role="cell">Event-shape engineering</h3>
+      <span class="ix-for mono" role="cell">PYTHIA 8 · ROOT</span>
+      <p role="cell">Looking for quark–gluon-plasma signatures, via spherocity, in high-multiplicity pp collisions at √s&nbsp;=&nbsp;13&nbsp;TeV.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── TOOLS ───────── -->
+<section class="tools" id="tools" aria-labelledby="tools-h">
+  <header class="sec-head">
+    <span class="sec-idx mono">02</span>
+    <h2 id="tools-h">Sim. Draw. Measure.</h2>
+  </header>
+  <div class="tools-grid">
+    <div class="tool t-sim">
+      <h3><span class="mono">A /</span> Simulate</h3>
+      <ul>
+        <li>Silvaco TCAD</li><li>PYTHIA</li><li>Weightfield</li><li>LTSpice</li><li>Monte Carlo methods</li><li>Geant4 <small>(basics)</small></li>
+      </ul>
+    </div>
+    <div class="tool t-draw">
+      <h3><span class="mono">B /</span> Draw</h3>
+      <ul><li>L-Edit</li><li>KLayout</li></ul>
+      <p class="tool-note">Lithographic masks for ten-plus sensor productions.</p>
+    </div>
+    <div class="tool t-meas">
+      <h3><span class="mono">C /</span> Measure</h3>
+      <ul>
+        <li>I–V &amp; C–V on probe stations</li><li>Transient Current Technique (TCT)</li><li>Picosecond-laser timing system <small>(built it)</small></li><li>Radioactive-source timing</li><li>Wire bonding</li><li>Beam tests — MAX IV, Lund</li>
+      </ul>
+    </div>
+    <div class="tool t-code">
+      <h3><span class="mono">D /</span> Code</h3>
+      <p class="code-line mono">C++ · Python · ROOT · Bash · Linux · MATLAB · Mathematica · LaTeX</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── RECORD ───────── -->
+<section class="record" id="record" aria-labelledby="record-h">
+  <header class="sec-head">
+    <span class="sec-idx mono">03</span>
+    <h2 id="record-h">On record</h2>
+  </header>
+
+  <div class="counts">
+    <div><b>14</b><span class="mono">talks &amp; posters</span></div>
+    <div><b>3</b><span class="mono">journals reviewed for</span></div>
+    <div><b>4</b><span class="mono">PhD &amp; MSc students mentored</span></div>
+  </div>
+
+  <ol class="talks">
+    <li><span class="mono t-y">2026</span><span class="tag">Poster</span><span class="t-t">N-LGADs for the detection of charged particles &amp; low-energy photons</span><span class="mono t-v">27th iWoRiD · Ghent</span></li>
+    <li><span class="mono t-y">2026</span><span class="tag">Poster</span><span class="t-t">Next-generation silicon detectors for ionizing radiation in space experiments</span><span class="mono t-v">Space It Up! Days · Florence</span></li>
+    <li><span class="mono t-y">2026</span><span class="tag">Oral</span><span class="t-t">Probing soft X-rays using Low Gain Avalanche Diodes</span><span class="mono t-v">X-ray Sensor Joint Workshop · Zurich</span></li>
+    <li class="invited"><span class="mono t-y">2025</span><span class="tag">Invited</span><span class="t-t">Application of TCAD simulations at FBK</span><span class="mono t-v">SIMDET 2025 · LPNHE, France</span></li>
+    <li><span class="mono t-y">2025</span><span class="tag">Oral</span><span class="t-t">Advancements in LGAD technology for astroparticle physics experiments: an overview</span><span class="mono t-v">17th IPRD · Siena</span></li>
+    <li><span class="mono t-y">2025</span><span class="tag">Poster</span><span class="t-t">Advancements in LGAD technology for space experiments: insights from recent lab measurements</span><span class="mono t-v">26th iWoRiD · Bratislava</span></li>
+    <li><span class="mono t-y">2024</span><span class="tag">Poster</span><span class="t-t">Timing characterization of 1&nbsp;cm² LGAD pad sensors for space experiments</span><span class="mono t-v">IEEE NSS MIC RTSD · Florida</span></li>
+    <li><span class="mono t-y">2024</span><span class="tag">Oral</span><span class="t-t">Timing characterization of 1&nbsp;cm² LGAD pad sensors for space experiments</span><span class="mono t-v">25th iWoRiD · Lisbon</span></li>
+    <li><span class="mono t-y">2024</span><span class="tag">Oral</span><span class="t-t">Electrical characterization of TI-LGADs production under AIDA-INNOVA</span><span class="mono t-v">TREDI · Torino</span></li>
+    <li><span class="mono t-y">2023</span><span class="tag">Oral</span><span class="t-t">Development of LGADs for the 4D tracking of charged particles in space experiments</span><span class="mono t-v">ASAPP · Perugia</span></li>
+    <li><span class="mono t-y">2023</span><span class="tag">Oral</span><span class="t-t">LGADs for astroparticle physics experiments in space</span><span class="mono t-v">TREDI · Trento</span></li>
+    <li><span class="mono t-y">2021</span><span class="tag">Oral</span><span class="t-t">Characterization of Trench-Isolated LGADs for 4D tracking</span><span class="mono t-v">IEEE NSS MIC RTSD · Yokohama (remote)</span></li>
+    <li><span class="mono t-y">2021</span><span class="tag">Oral</span><span class="t-t">Characterization of Trench-Isolated LGADs for 4D tracking</span><span class="mono t-v">12th Picosecond Timing Workshop · Zurich (remote)</span></li>
+    <li><span class="mono t-y">2021</span><span class="tag">Oral</span><span class="t-t">Development of large-area LGADs for space application</span><span class="mono t-v">38th RD50 Workshop</span></li>
+  </ol>
+
+  <div class="record-cols">
+    <div class="rc">
+      <h3 class="mono">Reviewer for</h3>
+      <ul>
+        <li>IEEE Transactions on Electron Devices</li>
+        <li>Nuclear Instruments &amp; Methods A</li>
+        <li>MDPI Sensors</li>
+      </ul>
+      <h3 class="mono">Commission</h3>
+      <ul><li>Curriculum 5, Space Sensing &amp; Instrumentation. 42nd PhD cycle, Space Science &amp; Technology</li></ul>
+    </div>
+    <div class="rc">
+      <h3 class="mono">Mentoring</h3>
+      <ul>
+        <li>Giacomo De Giorgi <small>PhD, 2025—</small></li>
+        <li>David Schledewitz <small>PhD, 2025—</small></li>
+        <li>Leo Cavazzini <small>PhD, 2023–26</small></li>
+        <li>Fabiola Caso <small>MSc Mechatronics, 2022–23</small></li>
+        <li>Two high-school interns <small>2024</small></li>
+      </ul>
+    </div>
+    <div class="rc rc-edu">
+      <h3 class="mono">Education</h3>
+      <ul>
+        <li><b>PhD Physics</b> Università di Trento, 2019–23. Magna Cum Laude. <small>Adv. Prof. P. Zuccon</small></li>
+        <li><b>MSc Physics</b> IIT Indore, 2017–19 <small>Adv. Prof. R. Sahoo</small></li>
+        <li><b>BSc Physics (Hons)</b> University of Delhi, 2013–16</li>
+      </ul>
+      <h3 class="mono">Also</h3>
+      <ul>
+        <li>All India Rank 347, national MSc entrance</li>
+        <li>Lake Como School, Multi-Messenger Astrophysics (scholarship)</li>
+        <li>RRCAT summer intern, INDUS-2 synchrotron</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── WEEKEND ───────── -->
+<section class="weekend" id="weekend" aria-labelledby="weekend-h">
+  <div class="wk-photo">
+    <img src="images/weekend.jpg" alt="Ashish on a mountain ridge, valleys and peaks fading into blue haze behind" loading="lazy" width="1800" height="1350">
+  </div>
+  <div class="wk-text">
+    <span class="sec-idx mono">04</span>
+    <h2 id="weekend-h">Weekends are <em>vertical.</em></h2>
+    <p>Mountaineering and rock climbing around Trento. Off the rock I&rsquo;m at the table: table tennis, D2 league, for Bolghera Trento.</p>
+    <dl class="langs mono">
+      <div><dt>Hindi</dt><dd>native</dd></div>
+      <div><dt>English</dt><dd>C2 / C1</dd></div>
+      <div><dt>Italian</dt><dd>C1 / B2</dd></div>
+      <div><dt>Punjabi</dt><dd>B2</dd></div>
+    </dl>
+    <p class="hand" aria-hidden="true"><span class="arr-l">← </span>weekend office<span class="arr-u"> ↑</span></p>
+  </div>
+</section>
+
+<!-- ───────── CONTACT ───────── -->
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <span class="sec-idx mono">05</span>
+  <h2 id="contact-h" class="mono">Collaborators, students, the curious: write.</h2>
+  <a class="big-mail" href="mailto:abisht@fbk.eu">abisht@<wbr>fbk.eu</a>
+  <ul class="links mono">
+    <li><a href="https://orcid.org/0000-0001-6785-9395" target="_blank" rel="noopener">ORCID ↗</a></li>
+    <li><a href="https://gitlab.fbk.eu/abisht" target="_blank" rel="noopener">GitLab ↗</a></li>
+    <li><a href="https://github.com/ashishbeast" target="_blank" rel="noopener">GitHub ↗</a></li>
+    <li><a href="assets/curriculumVitae_BISHT.pdf" target="_blank" rel="noopener">CV, PDF ↓</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="foot mono">
+  <span>© <span id="year">2026</span> Ashish Bisht</span>
+  <span>FBK, Via Sommarive 18, Trento</span>
+  <span>Hand-set in Archivo, Instrument Serif &amp; Plex Mono. No templates were harmed.</span>
+</footer>
+
+<script src="assets/js/portfolio.js" defer></script>
+</body>
+</html>

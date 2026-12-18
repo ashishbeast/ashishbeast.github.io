@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashish Bisht — Silicon Radiation Sensors</title>
+<meta name="description" content="Ashish Bisht, PhD — Researcher in custom radiation sensors at Fondazione Bruno Kessler, Trento. LGADs, silicon detectors, and astroparticle physics.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <a class="mark" href="#top">A. Bisht</a>
+  <nav class="topnav">
+    <a href="#now">Now</a>
+    <a href="#before">Before</a>
+    <a href="#path">Path</a>
+    <a href="#recognition">Recognition</a>
+    <a href="#life">Off the clock</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="navtoggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <p class="kicker">Researcher, Custom Radiation Sensors — Fondazione Bruno Kessler</p>
+      <h1>Ashish Bisht<span class="degree">, PhD</span></h1>
+      <p class="hero-lede">I build silicon detectors that catch what charged particles and X-rays leave behind — from cosmic rays bound for space to soft X-rays on a bench in Trento.</p>
+      <div class="hero-links">
+        <a href="mailto:abisht@fbk.eu">abisht@fbk.eu</a>
+        <a href="https://orcid.org/0000-0001-6785-9395" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://gitlab.fbk.eu/abisht" target="_blank" rel="noopener">GitLab</a>
+        <a href="assets/curriculumVitae_BISHT.pdf" target="_blank" rel="noopener">Full CV (PDF)</a>
+      </div>
+    </div>
+
+    <svg class="avalanche" id="avalanche" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <!-- sensor plane -->
+      <line x1="40" y1="300" x2="360" y2="300" class="av-plane" />
+      <text x="200" y="322" class="av-label">gain layer</text>
+      <!-- incoming particle -->
+      <line x1="200" y1="0" x2="200" y2="300" class="av-track" id="avTrack" pathLength="100" />
+      <circle cx="200" cy="300" r="3" class="av-hit" id="avHit" />
+      <!-- avalanche fan, drawn in, staggered -->
+      <g id="avFan" class="av-fan">
+        <line x1="200" y1="300" x2="120" y2="500" />
+        <line x1="200" y1="300" x2="160" y2="500" />
+        <line x1="200" y1="300" x2="200" y2="500" />
+        <line x1="200" y1="300" x2="240" y2="500" />
+        <line x1="200" y1="300" x2="280" y2="500" />
+      </g>
+    </svg>
+
+    <button class="scrollcue" id="scrollCue" aria-label="Scroll down">
+      <svg width="20" height="12" viewBox="0 0 20 12"><path d="M1 1L10 10L19 1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    </button>
+  </section>
+
+  <!-- NOW -->
+  <section class="block" id="now">
+    <div class="block-head">
+      <span class="chtag">CH 01</span>
+      <h2>What I'm working on now</h2>
+      <p class="block-sub">Since 2023, as a researcher at FBK's Sensors &amp; Devices unit — designing, simulating and characterizing next-generation silicon sensors.</p>
+    </div>
+    <ol class="rows">
+      <li class="row">
+        <span class="row-date">2023 —</span>
+        <div class="row-body">
+          <h3>Trench-isolated LGADs for SpaceItUp</h3>
+          <p>Integrating TI-LGADs with the XPOL-III ASIC to improve detection efficiency for low-energy (~1 keV) X-rays.</p>
+        </div>
+      </li>
+      <li class="row">
+        <span class="row-date">2023 —</span>
+        <div class="row-body">
+          <h3>3D detectors for the LHCb VELO upgrade</h3>
+          <p>Double-sided 3D detectors designed for compatibility with the upcoming PICOPIX readout ASIC, for CERN's LHCb experiment.</p>
+        </div>
+      </li>
+      <li class="row">
+        <span class="row-date">2023 —</span>
+        <div class="row-body">
+          <h3>Inverse LGADs, with Paul Scherrer Institute</h3>
+          <p>Using TCAD to find the impact-ionization model that best predicts gain-layer behaviour, for detecting low-energy X-rays.</p>
+        </div>
+      </li>
+      <li class="row">
+        <span class="row-date">2023 —</span>
+        <div class="row-body">
+          <h3>ASIX edgeless pixel sensors</h3>
+          <p>Edgeless pixel-sensor layouts compatible with the XPOL-III and ASIX readout ASICs.</p>
+        </div>
+      </li>
+      <li class="row">
+        <span class="row-date">2023 —</span>
+        <div class="row-body">
+          <h3>Avalanche Diode Array – 5D (INFN-V)</h3>
+          <p>A single detector resolving position (x, y, z), time and energy of incoming particles up to iron, for five-dimensional tracking.</p>
+        </div>
+      </li>
+      <li class="row">
+        <span class="row-date">2023 —</span>
+        <div class="row-body">
+          <h3>Strip sensors for TIGERISS (NASA)</h3>
+          <p>Measuring heavy nuclei up to lead in space, to study the nucleosynthesis processes behind their origin.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- BEFORE -->
+  <section class="block" id="before">
+    <div class="block-head">
+      <span class="chtag">CH 02</span>
+      <h2>Where it started</h2>
+      <p class="block-sub">A PhD in astroparticle physics at the University of Trento (2019–2023), and a master's in elementary particle physics before that.</p>
+    </div>
+    <ol class="rows">
+      <li class="row">
+        <span class="row-date">2019–23</span>
+        <div class="row-body">
+          <h3>PhD thesis — large-area LGADs for space</h3>
+          <p>Developed and characterized large-area Low Gain Avalanche Detectors for astroparticle-physics experiments in space. Awarded Magna Cum Laude and the 2023 IEEE Emilio Gatti &amp; Franco Manfredi Best PhD Thesis Award (2nd place, Radiation Instrumentation).</p>
+        </div>
+      </li>
+      <li class="row">
+        <span class="row-date">2019–23</span>
+        <div class="row-body">
+          <h3>SLAPP — pad &amp; strip sensor layout</h3>
+          <p>Full sensor layout for four-dimensional tracking of charged particles in space.</p>
+        </div>
+      </li>
+      <li class="row">
+        <span class="row-date">2019–23</span>
+        <div class="row-body">
+          <h3>AC-LGAD strip sensors</h3>
+          <p>Resistive silicon detector layouts enabling 4D tracking for particle-physics experiments.</p>
+        </div>
+      </li>
+      <li class="row">
+        <span class="row-date">2019–23</span>
+        <div class="row-body">
+          <h3>Hexagonal pixel sensors for XPOL-III</h3>
+          <p>Sensor layouts for astronomical X-ray polarimetry.</p>
+        </div>
+      </li>
+      <li class="row">
+        <span class="row-date">2019–23</span>
+        <div class="row-body">
+          <h3>Double-sided microstrip sensors — ASTROGAM</h3>
+          <p>Sensors to measure gamma rays from astrophysical sources, from 300 keV up to a few GeV.</p>
+        </div>
+      </li>
+      <li class="row">
+        <span class="row-date">2017–19</span>
+        <div class="row-body">
+          <h3>Master's thesis — event-shape engineering</h3>
+          <p>Studied possible quark–gluon-plasma signatures and spherocity in high-multiplicity pp collisions at √s = 13 TeV, using PYTHIA-8 and ROOT. IIT Indore.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- PATH -->
+  <section class="block" id="path">
+    <div class="block-head">
+      <span class="chtag">CH 03</span>
+      <h2>Qualifications</h2>
+    </div>
+    <div class="path-grid">
+      <div class="path-col">
+        <ol class="edu">
+          <li>
+            <span class="row-date">2019–2023</span>
+            <h3>PhD in Physics</h3>
+            <p>Università degli Studi di Trento, Italy · Magna Cum Laude<br>
+            Thesis: <em>Development of Low Gain Avalanche Detectors for Astroparticle Physics Experiments in Space</em><br>
+            Advisor: Prof. Paolo Zuccon · Co-advisors: Dr. Matteo Centis Vignali, Dr. Maurizio Boscardin</p>
+          </li>
+          <li>
+            <span class="row-date">2017–2019</span>
+            <h3>MSc in Physics</h3>
+            <p>Indian Institute of Technology Indore, India · 8.2/10<br>
+            Thesis: <em>Event shape engineering and study of high-multiplicity proton+proton collisions at √s = 13 TeV using PYTHIA 8.2</em><br>
+            Advisor: Prof. Raghunath Sahoo</p>
+          </li>
+          <li>
+            <span class="row-date">2013–2016</span>
+            <h3>BSc Physics (Honours)</h3>
+            <p>University of Delhi, India</p>
+          </li>
+        </ol>
+      </div>
+      <div class="path-col">
+        <h3 class="subhead">Awards</h3>
+        <ul class="plain">
+          <li>2023 IEEE Emilio Gatti &amp; Franco Manfredi Best PhD Thesis Award — 2nd place, Radiation Instrumentation</li>
+          <li>All India Rank 347, National Masters Entrance Exam</li>
+          <li>Qualified GATE — Physics, national exam</li>
+          <li>Gold medal, 1st position, high school</li>
+        </ul>
+        <h3 class="subhead">Skills</h3>
+        <ul class="plain">
+          <li>Simulation — Silvaco TCAD, PYTHIA, Weightfield, Monte Carlo methods</li>
+          <li>Analysis — ROOT, Python, MATLAB</li>
+          <li>Layout — L-Edit, KLayout</li>
+          <li>Lab — TCT setup, wire-bonding, oscilloscopes, beam tests (MAX IV, Lund)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOGNITION -->
+  <section class="block" id="recognition">
+    <div class="block-head">
+      <span class="chtag">CH 04</span>
+      <h2>Talks, review &amp; mentoring</h2>
+    </div>
+    <div class="path-grid">
+      <div class="path-col">
+        <h3 class="subhead">Selected talks</h3>
+        <ul class="plain">
+          <li>Invited — Application of TCAD Simulations at FBK, SIMDET 2025, LPNHE, France</li>
+          <li>Oral — Probing Soft X-Rays using LGADs, X-ray Sensor Joint Workshop 2026, Zurich</li>
+          <li>Oral — Advancements in LGAD Technology for Astroparticle Physics, IPRD 2025, Siena</li>
+          <li>Oral — Timing Characterization of 1 cm² LGAD Pad Sensors, iWoRiD 2024, Lisbon</li>
+          <li>Oral — Characterization of Trench-Isolated LGADs, IEEE NSS MIC 2021, Yokohama</li>
+        </ul>
+      </div>
+      <div class="path-col">
+        <h3 class="subhead">Review &amp; service</h3>
+        <ul class="plain">
+          <li>Reviewer — IEEE Transactions on Electron Devices</li>
+          <li>Reviewer — MDPI Sensors</li>
+          <li>Reviewer — Nuclear Instruments and Methods in Physics Research A</li>
+          <li>Commission member — Curriculum 5, Space Sensing &amp; Instrumentation, 42nd PhD Cycle in Space Science &amp; Technology</li>
+        </ul>
+        <h3 class="subhead">Mentoring</h3>
+        <ul class="plain">
+          <li>Giacomo De Giorgi &amp; David Schledewitz — PhD, Space Science &amp; Technology (2025–ongoing)</li>
+          <li>Leo Cavazzini — PhD, Space Science &amp; Technology (2023–2026)</li>
+          <li>Fabiola Caso — MSc, Mechatronics Engineering (2022–2023)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIFE -->
+  <section class="block" id="life">
+    <div class="block-head">
+      <span class="chtag">CH 05</span>
+      <h2>Off the clock</h2>
+      <p class="block-sub">On weekends I'm usually mountaineering or rock climbing somewhere around Trento. I also play table tennis, currently in the D2 league of Bolghera Trento.</p>
+    </div>
+    <div class="life-facts">
+      <div><span class="num">D2</span><span class="label">Table tennis league, Bolghera Trento</span></div>
+      <div><span class="num">4</span><span class="label">Languages spoken — Hindi, English, Italian, Punjabi</span></div>
+      <div><span class="num">∞</span><span class="label">Weekends spent on a trail or a rock face</span></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="block contact" id="contact">
+    <div class="block-head">
+      <span class="chtag">CH 06</span>
+      <h2>Get in touch</h2>
+      <p class="block-sub">Based in Trento, Italy. Happy to hear from collaborators, students, or anyone curious about silicon detectors.</p>
+    </div>
+    <div class="hero-links">
+      <a href="mailto:abisht@fbk.eu">abisht@fbk.eu</a>
+      <a href="https://orcid.org/0000-0001-6785-9395" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://gitlab.fbk.eu/abisht" target="_blank" rel="noopener">GitLab</a>
+      <a href="assets/curriculumVitae_BISHT.pdf" target="_blank" rel="noopener">Full CV (PDF)</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Ashish Bisht</span>
+    <span>Fondazione Bruno Kessler, Trento, Italy</span>
+  </footer>
+
+</main>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
